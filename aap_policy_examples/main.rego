@@ -1,0 +1,20 @@
+package main
+
+import data.aap_policy_examples.jt_naming_validation as naming
+import data.aap_policy_examples.project_scm_branch_validation as branch
+
+default allowed = false
+
+allowed if {
+  trace(sprintf("naming.allowed: %v", [naming.allowed]))
+  trace(sprintf("branch.allowed: %v", [branch.allowed]))
+  naming.allowed
+  branch.allowed
+}
+
+main_validation := result if {
+  result := {
+      "allowed": allowed,
+      "violations": array.concat(naming.violations, branch.violations)
+  }
+}
