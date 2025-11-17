@@ -9,6 +9,7 @@ default allowed = false
 allowed if {
   trace(sprintf("naming.allowed: %v", [naming.allowed]))
   trace(sprintf("branch.allowed: %v", [branch.allowed]))
+  trace(sprintf("maintenance_window.allowed: %v", [maintenance_window.allowed]))
   naming.allowed
   branch.allowed
   maintenance_window.allowed
