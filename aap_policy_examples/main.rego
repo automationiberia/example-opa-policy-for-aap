@@ -21,6 +21,6 @@ allowed if {
 main_validation := result if {
   result := {
       "allowed": allowed,
-      "violations": array.concat(superuser.violations, array.concat(maintenance_window.violations))
+      "violations": array.concat(superuser.violations, maintenance_window.violations)
   }
 }
